@@ -60,7 +60,7 @@ class Particle:
 class SnakeGame:
     def __init__(self):
         self.screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
-        pygame.display.set_caption("贪吃蛇游戏 - Snake Game")
+        pygame.display.set_caption("Snake Game")
         self.clock = pygame.time.Clock()
         self.font = pygame.font.Font(None, 36)
         self.title_font = pygame.font.Font(None, 72)
@@ -207,24 +207,24 @@ class SnakeGame:
             pygame.draw.circle(self.screen, color, (int(x), int(y)), size)
         
         title_offset = int(math.sin(self.menu_animation_offset * 0.05) * 10)
-        title = self.title_font.render("贪吃蛇", True, GOLD)
+        title = self.title_font.render("SNAKE GAME", True, GOLD)
         title_rect = title.get_rect(center=(SCREEN_WIDTH // 2, 150 + title_offset))
         
-        shadow = self.title_font.render("贪吃蛇", True, BLACK)
+        shadow = self.title_font.render("SNAKE GAME", True, BLACK)
         shadow_rect = title_rect.copy()
         shadow_rect.x += 3
         shadow_rect.y += 3
         self.screen.blit(shadow, shadow_rect)
         self.screen.blit(title, title_rect)
         
-        subtitle = self.font.render("SNAKE GAME", True, CYAN)
+        subtitle = self.font.render("Classic Arcade Game", True, CYAN)
         subtitle_rect = subtitle.get_rect(center=(SCREEN_WIDTH // 2, 220 + title_offset))
         self.screen.blit(subtitle, subtitle_rect)
         
         button_y = 320
         button_texts = [
-            ("按 SPACE 开始游戏", GREEN),
-            ("按 ESC 退出", RED)
+            ("Press SPACE to start", GREEN),
+            ("Press ESC to quit", RED)
         ]
         
         for i, (text, color) in enumerate(button_texts):
@@ -240,7 +240,7 @@ class SnakeGame:
         
         features_y = 500
         features = [
-            "🍎 多种食物类型  🧱 随机障碍物  ⚡ 特殊效果",
+            "🍎 Multiple Food Types  🧱 Random Obstacles  ⚡ Special Effects",
         ]
         for i, feature in enumerate(features):
             feature_text = self.small_font.render(feature, True, WHITE)
@@ -249,11 +249,11 @@ class SnakeGame:
         
         legend_y = 570
         legend_items = [
-            ("🟢 普通食物 +1", GREEN),
-            ("🟡 金色食物 +3", GOLD),
-            ("🔵 加速食物", CYAN),
-            ("🟣 减速食物", PURPLE),
-            ("🟠 缩短食物 -1", ORANGE)
+            ("🟢 Normal food +1", GREEN),
+            ("🟡 Golden food +3", GOLD),
+            ("🔵 Speed boost food", CYAN),
+            ("🟣 Slow down food", PURPLE),
+            ("🟠 Shrink food -1", ORANGE)
         ]
         
         item_width = SCREEN_WIDTH // len(legend_items)
@@ -442,13 +442,13 @@ class SnakeGame:
         
         self.draw_particles()
         
-        score_text = self.font.render(f"得分: {self.score}", True, WHITE)
+        score_text = self.font.render(f"Score: {self.score}", True, WHITE)
         self.screen.blit(score_text, (10, 10))
         
-        length_text = self.font.render(f"长度: {len(self.snake)}", True, WHITE)
+        length_text = self.font.render(f"Length: {len(self.snake)}", True, WHITE)
         self.screen.blit(length_text, (10, 50))
         
-        speed_text = self.small_font.render(f"速度: {self.speed}", True, CYAN if self.speed_timer > 0 else WHITE)
+        speed_text = self.small_font.render(f"Speed: {self.speed}", True, CYAN if self.speed_timer > 0 else WHITE)
         self.screen.blit(speed_text, (10, 90))
         
         if self.game_over:
@@ -457,15 +457,15 @@ class SnakeGame:
             overlay.fill(BLACK)
             self.screen.blit(overlay, (0, 0))
             
-            game_over_text = self.title_font.render("游戏结束!", True, RED)
+            game_over_text = self.title_font.render("GAME OVER!", True, RED)
             game_over_rect = game_over_text.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2 - 50))
             self.screen.blit(game_over_text, game_over_rect)
             
-            final_score_text = self.font.render(f"最终得分: {self.score}", True, GOLD)
+            final_score_text = self.font.render(f"Final Score: {self.score}", True, GOLD)
             final_score_rect = final_score_text.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2 + 20))
             self.screen.blit(final_score_text, final_score_rect)
             
-            restart_text = self.font.render("按 R 重新开始 | 按 ESC 返回菜单", True, WHITE)
+            restart_text = self.font.render("Press R to restart | Press ESC to return to menu", True, WHITE)
             restart_rect = restart_text.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2 + 80))
             self.screen.blit(restart_text, restart_rect)
     
