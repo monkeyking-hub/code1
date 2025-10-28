@@ -39,7 +39,7 @@ class FoodType(Enum):
     SPEED_BOOST = 3
     SLOW_DOWN = 4
     SHRINK = 5
-
+#ths is nothong
 @dataclass
 class Food:
     x: int
